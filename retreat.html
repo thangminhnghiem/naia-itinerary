@@ -154,6 +154,8 @@ input:focus,textarea:focus{border-color:var(--focus)}
 .p-tile-big{font-size:30px;color:#8A7148;line-height:1.15}
 .p-tile-small{font-size:15px;line-height:1.45}
 .p-pkg-foot{font-size:15px}
+.p-night{border-top:1px solid #E6DDC8;padding-top:16px;font-size:16px;color:#7A6E5A;text-align:center}
+.p-card.wide:not(.full) .p-night{border-top:none;padding:5px 0;text-align:left}
 .p-notes{display:flex;flex-direction:column;gap:22px}
 .p-notes-head{display:flex;align-items:center;gap:22px}
 .p-notes-head h2{margin:0;font-weight:300;font-size:31px;color:#5A4A30}
@@ -210,6 +212,7 @@ const MAP_LABEL='Open in Google Maps';
 const R=(t,x)=>({time:t,text:x});
 const T=(big,small,wide)=>({big,small,wide:!!wide});
 const ADDRESS='Your experience takes place at: Naia Hoi An, 18/2 Le Thanh Tong Street, Cam Chau, Hoi An.';
+const NIGHT='Sleep deeply and rest well.';
 const FOOTER='Refresh . Recovery . Rebalance';
 
 /* ---------- Retreat data ---------- */
@@ -227,9 +230,9 @@ const cp=a=>a.map(r=>({...r}));
 function retreatTemplate(){return {
   eyebrow:'Naia Hoi An', title:'4-Day Wellness Retreat', subtitle:'Your suggested itinerary', date:'', address:ADDRESS,
   days:[
-    {label:'Day 1',title:'Arrival',badge:'',rows:[R('2:00pm','Check-in'),R('2:20pm','90-min body massage'),R('4:00pm','Yoga class or Sound Healing'),R('6:00pm','Dinner')]},
-    {label:'Day 2',title:'Refresh',badge:'',rows:[R('8:00am','Yoga class'),R('9:00am','Breakfast'),R('12:00pm','Yoga class or Sound Healing'),R('1:00pm','Lunch'),R('2:00pm','90-min body massage'),R('4:00pm','Yoga class or Sound Healing'),R('6:00pm','Dinner')]},
-    {label:'Day 3',title:'Recovery',badge:'',rows:[R('8:00am','Breakfast'),R('10:00am','Yoga class'),R('12:00pm','Yoga class or Sound Healing'),R('1:00pm','Lunch'),R('2:00pm','90-min body massage'),R('4:00pm','Yoga class or Sound Healing'),R('6:00pm','Dinner')]},
+    {label:'Day 1',title:'Arrival',badge:'',night:NIGHT,rows:[R('2:00pm','Check-in'),R('2:20pm','90-min body massage'),R('4:00pm','Yoga class or Sound Healing'),R('6:00pm','Dinner')]},
+    {label:'Day 2',title:'Refresh',badge:'',night:NIGHT,rows:[R('8:00am','Yoga class'),R('9:00am','Breakfast'),R('12:00pm','Yoga class or Sound Healing'),R('1:00pm','Lunch'),R('2:00pm','90-min body massage'),R('4:00pm','Yoga class or Sound Healing'),R('6:00pm','Dinner')]},
+    {label:'Day 3',title:'Recovery',badge:'',night:NIGHT,rows:[R('8:00am','Breakfast'),R('10:00am','Yoga class'),R('12:00pm','Yoga class or Sound Healing'),R('1:00pm','Lunch'),R('2:00pm','90-min body massage'),R('4:00pm','Yoga class or Sound Healing'),R('6:00pm','Dinner')]},
     {label:'Day 4',title:'Rebalance',badge:'',rows:[R('8:00am','Yoga class'),R('9:00am','Breakfast'),R('10:00am','Yoga class'),R('11:00am','Lunch'),R('12:00pm','Check-out')]}
   ],
   pkg:{label:'Your retreat',tiles:[T('4 days','3-night accommodation\nYoga, spa & healthy meals'),T('8:00 · 10:00','Morning yoga'),T('12:00 · 4:00','Midday & afternoon yoga'),T('All meals','Included every day')],foot:'Check-in 2:00pm · Check-out 12:00pm'},
@@ -326,6 +329,7 @@ function renderForm(){
         check('Full width (the day spans the whole row)',d,'full'),
         h('p',{class:'hint'},'Schedule. Use the arrows to reorder. A day with one or two rows is always shown full width.'),
         rowsEditor(d,`Day ${i+1}`),
+        field('Evening line under the schedule (optional)',d,'night',{ph:'e.g. '+NIGHT}),
         h('div',{class:'sub-actions'},
           h('span',{style:'display:flex;gap:6px;flex-wrap:wrap'},h('button',{type:'button',onclick:()=>{d.rows.push(R('',''));changed(true)}},'+ Add row'),
             h('button',{type:'button',title:'Copy this day and insert it right below',onclick:()=>{
@@ -356,7 +360,7 @@ function renderForm(){
 
 function dayCard(d,i){
   const rows=d.rows.filter(r=>r.time||r.text);
-  const rowsEl=h('div',{class:'p-rows'},rows.map(r=>h('div',{class:'p-row'},h('span',{class:'p-time'},r.time),h('span',{class:'p-act'},r.text))));
+  const rowsEl=h('div',{class:'p-rows'},rows.map(r=>h('div',{class:'p-row'},h('span',{class:'p-time'},r.time),h('span',{class:'p-act'},r.text))),d.night&&h('div',{class:'p-night'},d.night));
   if(MODE==='package')return h('section',{class:'p-card solo'},rowsEl);
   const wide=!!d.full||rows.length<=2;
   return h('section',{class:'p-card'+(wide?' wide':'')+(d.full&&rows.length>2?' full':'')},
