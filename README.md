@@ -6,6 +6,7 @@ and copy team briefings (Spa, Yoga, Kitchen, Front desk) for Zalo.
 - `index.html` – home screen with the two tools
 - `retreat.html` – multi-day retreat itinerary
 - `mini.html` – Morning / Sunset mini-retreat
+- `itinerary.css`, `itinerary.js` – look and shared parts of the editor (same files as in naia-retreat `quan-ly/itinerary/`; they never style the guest poster)
 - `sw.js`, `manifest.webmanifest`, icons – lets the site be added to the phone home screen and work offline
 
 Everything you type stays in your own browser. Shared templates are stored on Google through the Naia
